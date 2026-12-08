@@ -13,5 +13,6 @@ The lead strength is technical sales partnership in Data Engineering, from custo
 - [Portfolio](https://svaduka.com/)
 - [LinkedIn](https://www.linkedin.com/in/sainagaraju-vaduka-53419621/)
 - [Website setup and operations](README.website.md)
+- [SV epics and stories](jira/README.md)
 
 Run `npm ci` and `npm run build` to generate the static site in `dist/`.
