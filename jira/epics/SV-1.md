@@ -7,3 +7,4 @@ Keep portfolio changes traceable from an agreed outcome through review and Cloud
 ## Stories
 
 - [SV-2 — Protect main and adopt tracked pull requests](../stories/SV-2.md)
+- [SV-3 — Deliver and validate the mobile portfolio experience](../stories/SV-3.md)
