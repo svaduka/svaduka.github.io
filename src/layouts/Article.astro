@@ -1,0 +1,31 @@
+---
+import Site from './Site.astro';
+import { name } from '../content';
+const { title, description } = Astro.props.frontmatter;
+---
+<Site {title} {description}>
+  <div class="shell section">
+    <article>
+      <a href="/publications/">Publications</a>
+      <h1>{title}</h1>
+      <p>{name} · Reference architecture</p>
+      <slot />
+    </article>
+  </div>
+  <script>
+    const diagrams = document.querySelectorAll<HTMLElement>('pre:has(code.language-mermaid)');
+    if (diagrams.length) {
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+      for (const [index, diagram] of [...diagrams].entries()) {
+        try {
+          const { svg } = await mermaid.render(`diagram-${index}`, diagram.textContent ?? '');
+          const figure = document.createElement('figure');
+          figure.setAttribute('aria-label', 'Policy evaluation and enforcement flow');
+          figure.innerHTML = svg;
+          diagram.replaceWith(figure);
+        } catch {}
+      }
+    }
+  </script>
+</Site>

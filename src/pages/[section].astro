@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import { sections } from '../content';
+export function getStaticPaths() {
+  return sections.map(([slug, title, description]) => ({ params: { section: slug }, props: { title, description, slug } }));
+}
+const { title, description, slug } = Astro.props;
+---
+<Site {title} {description}>
+  <section class="shell section">
+    <h1>{title}</h1>
+    <p class="max-w-prose">{description}</p>
+    {['publications', 'architecture', 'security-governance'].includes(slug) && (
+      <a class="card mt-8 max-w-prose" href="/publications/metadata-driven-fgac/">
+        <h2 class="accent">Metadata-Driven Fine-Grained Access Control</h2>
+        <p>A reference architecture for evaluating row and column policies using governed metadata.</p>
+      </a>
+    )}
+  </section>
+</Site>

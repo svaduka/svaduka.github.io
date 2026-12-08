@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root { color-scheme: light; --paper: #f7fafb; --ink: #101f34; --accent: #006c63; --line: #c8d6dc; --panel: #fff; }
+:root[data-theme="dark"] { color-scheme: dark; --paper: #0b1729; --ink: #ecf5f7; --accent: #68e0cd; --line: #354962; --panel: #12223b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; --paper: #0b1729; --ink: #ecf5f7; --accent: #68e0cd; --line: #354962; --panel: #12223b; }
+}
+body { background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+.shell { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+header, footer { padding-block: 1.4rem; }
+header nav { width: 100%; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9rem; }
+a:hover, [aria-current="page"] { text-decoration: underline; text-underline-offset: .27em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.brand { font-weight: 700; }
+.brand strong { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-right: .6rem; border-radius: .55rem; background: #11314b; color: #9af4e5; }
+#theme { border: 1px solid var(--line); padding: .3rem .8rem; border-radius: .5rem; cursor: pointer; }
+.hero { background: #101f34; color: #fff; padding-block: clamp(3.5rem, 9vw, 8rem); }
+.hero p { color: #bde9e2; }
+h1, h2 { font-weight: 725; line-height: 1.1; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); max-width: 16ch; margin-block: .5rem 1.4rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.55rem; margin-bottom: .65rem; }
+.section { padding-block: 3.5rem; }
+.card { display: block; height: 100%; background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; border-radius: .75rem; }
+.accent, article a { color: var(--accent); }
+.skip { position: absolute; top: -5rem; left: 1rem; padding: .5rem; background: var(--paper); }
+.skip:focus { top: 1rem; }
+footer { border-top: 1px solid var(--line); }
+article { max-width: 72ch; }
+article p, article pre { margin-bottom: 1.35rem; }
+article pre { overflow: auto; padding: 1rem; }

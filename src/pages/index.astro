@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import { name, identity, tagline, sections } from '../content';
+---
+<Site description={`${name}. ${identity}. ${tagline}`}>
+  <section class="hero">
+    <div class="shell">
+      <p>{identity}</p>
+      <h1>{tagline}</h1>
+      <p>Data Solution Architect · 20+ years in technology and engineering</p>
+      <a class="mt-6 inline-block underline underline-offset-4" href="/publications/">Explore publications →</a>
+    </div>
+  </section>
+  <section class="shell section">
+    <h2>Areas of practice</h2>
+    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {sections.filter(([slug]) => !['about', 'publications'].includes(slug)).map(([slug, label, summary]) =>
+        <li><a class="card" href={`/${slug}/`}><h2 class="accent">{label}</h2><p>{summary}</p></a></li>
+      )}
+    </ul>
+  </section>
+</Site>

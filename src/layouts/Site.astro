@@ -1,0 +1,48 @@
+---
+import { name, identity, linkedin, github, sections } from '../content';
+import '../styles.css';
+const { title = name, description = identity } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === name ? name : `${title} | ${name}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name, jobTitle: 'Data Solution Architect', url: Astro.site?.href, sameAs: [linkedin, github] })} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="shell flex flex-wrap items-center justify-between gap-5">
+      <a href="/" class="brand"><strong>SV</strong> {name}</a>
+      <button id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+      <nav aria-label="Primary" class="flex flex-wrap gap-x-5 gap-y-3">
+        <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+        {sections.map(([slug, label]) => <a href={`/${slug}/`} aria-current={Astro.url.pathname === `/${slug}/` ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="shell flex flex-wrap gap-6">
+      <span>{name}</span><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+      } catch {}
+      document.querySelector('#theme')?.addEventListener('click', () => {
+        const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

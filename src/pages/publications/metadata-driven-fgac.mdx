@@ -1,0 +1,24 @@
+---
+layout: ../../layouts/Article.astro
+title: Metadata-Driven Fine-Grained Access Control
+description: A reference architecture for enforcing row and column policies using governed metadata.
+---
+
+When multiple teams query shared datasets, access depends on more than a table name. A finance analyst may need rows for one region, while a support operator may need the same table with personal identifiers masked. Governed metadata lets policy owners express these differences consistently across datasets.
+
+## Evaluate policy before returning data
+
+Resolve the caller's identity and trusted attributes, then look up the resource's classification and ownership. Evaluate an explicit entitlement and translate the decision into filters and masks at the query engine. Deny the request when a required attribute or policy is missing. Limit direct access to the underlying data so callers cannot bypass enforcement.
+
+```mermaid
+flowchart LR
+  A[Authenticated request] --> B[Policy evaluator]
+  M[Governed metadata] --> B
+  B --> C[Row filters and column masks]
+  C --> D[Query engine]
+  B --> E[Decision audit]
+```
+
+## Verify isolation and revocation
+
+Test requests with matching, mismatched, and missing tenant assignments. Include joins, aggregates, and exports in those checks because each can expose data beyond a simple read. Version policies and include the policy version in decision logs. Expire cached decisions when entitlements change, and record policy outcomes without logging protected row values.
