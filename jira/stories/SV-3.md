@@ -16,3 +16,5 @@ As a visitor using a phone, I want the portfolio to be easy to browse and read o
 ## Validation
 
 Chromium viewport checks passed at 320, 375, and 430 CSS pixels on Home, Architecture, and the FGAC article. Verified opening the menu, closing it with the keyboard, toggling the theme, and rendering the diagram without page overflow. iOS Safari and Android Chrome device checks remain pending.
+
+The theme control uses one pill-shaped switch on mobile and desktop. Verified keyboard activation and persistence across reloads in Chromium.
