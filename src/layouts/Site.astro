@@ -1,5 +1,5 @@
 ---
-import { name, identity, role, linkedin, github, sections } from '../content';
+import { name, identity, linkedin, github, sections } from '../content';
 import '../styles.css';
 const { title = name, description = identity } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name, jobTitle: role, url: Astro.site?.href, sameAs: [linkedin, github] })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name, url: Astro.site?.href, sameAs: [linkedin, github] })} />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>

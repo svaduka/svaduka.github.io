@@ -1,19 +1,19 @@
 ---
 import Site from '../layouts/Site.astro';
-import { name, identity, role, tagline, sections, responsibilities } from '../content';
+import { name, identity, tagline, sections, responsibilities } from '../content';
 ---
-<Site description={`${name}, ${role}. ${identity}. ${tagline}`}>
+<Site description={`${name} shares 20+ years of technology and engineering experience and the work behind his goal of becoming a Fractional CTO.`}>
   <section class="hero">
     <div class="shell">
       <p>{identity}</p>
       <h1>{tagline}</h1>
-      <p>{role} · 20+ years in technology and engineering</p>
+      <p>20+ years in technology and engineering</p>
       <a class="mt-6 inline-block underline underline-offset-4" href="/publications/">Explore publications →</a>
     </div>
   </section>
   <section class="shell section">
-    <h2>Fractional CTO responsibilities</h2>
-    <p class="max-w-prose">I draw on experience in enterprise architecture, software engineering, cloud infrastructure, and governance to help business and engineering leaders decide what to invest in, how to deliver it, and how to measure whether it works.</p>
+    <h2>Working toward a Fractional CTO role</h2>
+    <p class="max-w-prose">My goal is to become a Fractional CTO. I’m building on my experience in enterprise architecture, software engineering, cloud infrastructure, and governance to develop the leadership skills that connect technology decisions to business outcomes.</p>
     <ul class="mt-5 grid gap-4 md:grid-cols-3">
       {responsibilities.map(([title, summary]) => (
         <li class="card"><h3 class="accent mb-2 text-lg font-semibold">{title}</h3><p>{summary}</p></li>

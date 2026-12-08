@@ -3,9 +3,9 @@
 ## Portfolio
 
 - Canonical domain: `svaduka.com`. The `www` hostname redirects to the apex through GitHub Pages after DNS and certificates are ready.
-- Name: **Sainagaraju Vaduka**. Brand initials: **SV**. Role: **Fractional CTO**. Professional identity: Technology Strategy · Architecture · Engineering.
+- Name: **Sainagaraju Vaduka**. Brand initials: **SV**. Career goal: **Become a Fractional CTO**. Professional identity: Technology Strategy · Architecture · Engineering.
 - Tagline: **Bridging Business Vision and Engineering Execution.**
-- Navigation: Home, Technology Strategy, Architecture, Engineering, Data & AI, Security & Governance, Leadership, Publications, and Learning & Research. Home includes the profile introduction and Fractional CTO responsibilities.
+- Navigation: Home, Technology Strategy, Architecture, Engineering, Data & AI, Security & Governance, Leadership, Publications, and Learning & Research. Home introduces the profile, the career goal, and the responsibilities it involves.
 - The first publication is a reference architecture for metadata-driven fine-grained access control. The article does not use employer or client implementation details.
 
 ## Stack and hosting

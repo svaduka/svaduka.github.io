@@ -4,7 +4,7 @@ Technology Strategy · Architecture · Engineering
 
 **Bridging Business Vision and Engineering Execution.**
 
-Professional portfolio for Sainagaraju Vaduka, a Fractional CTO with 20+ years in technology and engineering.
+Professional portfolio for Sainagaraju Vaduka, with 20+ years in technology and engineering and a goal of becoming a Fractional CTO.
 
 The portfolio covers technology roadmaps and investment decisions, architecture and risk governance, and engineering delivery and operational accountability.
 

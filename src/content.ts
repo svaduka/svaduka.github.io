@@ -1,5 +1,4 @@
 export const name = 'Sainagaraju Vaduka';
-export const role = 'Fractional CTO';
 export const identity = 'Technology Strategy · Architecture · Engineering';
 export const tagline = 'Bridging Business Vision and Engineering Execution.';
 export const linkedin = 'https://www.linkedin.com/in/sainagaraju-vaduka-53419621/';
