@@ -1,6 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
-import { sections } from '../content';
+import { sections, responsibilities } from '../content';
 export function getStaticPaths() {
   return sections.map(([slug, title, description]) => ({ params: { section: slug }, props: { title, description, slug } }));
 }
@@ -10,6 +10,16 @@ const { title, description, slug } = Astro.props;
   <section class="shell section">
     <h1>{title}</h1>
     <p class="max-w-prose">{description}</p>
+    {slug === 'about' && (
+      <section class="mt-8 max-w-prose">
+        <h2>How I approach the role</h2>
+        <dl class="mt-5 grid gap-5">
+          {responsibilities.map(([title, summary]) => (
+            <div><dt class="accent font-semibold">{title}</dt><dd>{summary}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
     {['publications', 'architecture', 'security-governance'].includes(slug) && (
       <a class="card mt-8 max-w-prose" href="/publications/metadata-driven-fgac/">
         <h2 class="accent">Metadata-Driven Fine-Grained Access Control</h2>

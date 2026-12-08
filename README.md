@@ -4,7 +4,9 @@ Technology Strategy · Architecture · Engineering
 
 **Bridging Business Vision and Engineering Execution.**
 
-Professional portfolio for Sainagaraju Vaduka, a Data Solution Architect with 20+ years in technology and engineering.
+Professional portfolio for Sainagaraju Vaduka, a Fractional CTO with 20+ years in technology and engineering.
+
+The portfolio covers technology roadmaps and investment decisions, architecture and risk governance, and engineering delivery and operational accountability.
 
 - [Portfolio](https://svaduka.com/)
 - [LinkedIn](https://www.linkedin.com/in/sainagaraju-vaduka-53419621/)

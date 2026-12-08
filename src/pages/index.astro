@@ -1,15 +1,23 @@
 ---
 import Site from '../layouts/Site.astro';
-import { name, identity, tagline, sections } from '../content';
+import { name, identity, role, tagline, sections, responsibilities } from '../content';
 ---
-<Site description={`${name}. ${identity}. ${tagline}`}>
+<Site description={`${name}, ${role}. ${identity}. ${tagline}`}>
   <section class="hero">
     <div class="shell">
       <p>{identity}</p>
       <h1>{tagline}</h1>
-      <p>Data Solution Architect · 20+ years in technology and engineering</p>
+      <p>{role} · 20+ years in technology and engineering</p>
       <a class="mt-6 inline-block underline underline-offset-4" href="/publications/">Explore publications →</a>
     </div>
+  </section>
+  <section class="shell section">
+    <h2>Fractional CTO responsibilities</h2>
+    <ul class="mt-5 grid gap-4 md:grid-cols-3">
+      {responsibilities.map(([title, summary]) => (
+        <li class="card"><h3 class="accent mb-2 text-lg font-semibold">{title}</h3><p>{summary}</p></li>
+      ))}
+    </ul>
   </section>
   <section class="shell section">
     <h2>Areas of practice</h2>

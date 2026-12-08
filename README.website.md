@@ -3,7 +3,7 @@
 ## Portfolio
 
 - Canonical domain: `svaduka.com`. The `www` hostname redirects to the apex through GitHub Pages after DNS and certificates are ready.
-- Name: **Sainagaraju Vaduka**. Brand initials: **SV**. Professional identity: Technology Strategy · Architecture · Engineering.
+- Name: **Sainagaraju Vaduka**. Brand initials: **SV**. Role: **Fractional CTO**. Professional identity: Technology Strategy · Architecture · Engineering.
 - Tagline: **Bridging Business Vision and Engineering Execution.**
 - Navigation: Home, About, Technology Strategy, Architecture, Engineering, Data & AI, Security & Governance, Leadership, Publications, and Learning & Research.
 - The first publication is a reference architecture for metadata-driven fine-grained access control. The article does not use employer or client implementation details.
