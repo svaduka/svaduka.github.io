@@ -13,6 +13,7 @@ import { name, identity, role, tagline, sections, responsibilities } from '../co
   </section>
   <section class="shell section">
     <h2>Fractional CTO responsibilities</h2>
+    <p class="max-w-prose">I draw on experience in enterprise architecture, software engineering, cloud infrastructure, and governance to help business and engineering leaders decide what to invest in, how to deliver it, and how to measure whether it works.</p>
     <ul class="mt-5 grid gap-4 md:grid-cols-3">
       {responsibilities.map(([title, summary]) => (
         <li class="card"><h3 class="accent mb-2 text-lg font-semibold">{title}</h3><p>{summary}</p></li>
@@ -22,7 +23,7 @@ import { name, identity, role, tagline, sections, responsibilities } from '../co
   <section class="shell section">
     <h2>Areas of practice</h2>
     <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {sections.filter(([slug]) => !['about', 'publications'].includes(slug)).map(([slug, label, summary]) =>
+      {sections.filter(([slug]) => slug !== 'publications').map(([slug, label, summary]) =>
         <li><a class="card" href={`/${slug}/`}><h2 class="accent">{label}</h2><p>{summary}</p></a></li>
       )}
     </ul>

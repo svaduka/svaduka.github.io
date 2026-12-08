@@ -10,7 +10,6 @@ export const responsibilities = [
   ['Lead engineering execution', 'Align teams on ownership, delivery milestones, and measurable outcomes. Surface trade-offs early and follow through from launch to operations.'],
 ] as const;
 export const sections = [
-  ['about', 'About', 'I bring 20+ years in technology and engineering to a Fractional CTO role. My focus is helping business and engineering leaders agree on what to invest in, how to deliver it, and how to measure whether it works. My background spans enterprise architecture, software engineering, cloud infrastructure, and governance.'],
   ['technology-strategy', 'Technology Strategy', 'Translate business goals into engineering decisions. Define the outcome, make trade-offs explicit, and sequence investments so each step delivers value.'],
   ['architecture', 'Architecture', 'Design enterprise data platforms around clear ownership, explicit data contracts, and failure modes teams can test.'],
   ['engineering', 'Engineering', 'Build and operate software with repeatable delivery, observable pipelines, and infrastructure that teams can evolve safely.'],
