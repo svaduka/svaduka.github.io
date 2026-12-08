@@ -23,10 +23,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="shell flex flex-wrap items-center justify-between gap-5">
       <a href="/" class="brand"><strong>SV</strong> {name}</a>
       <button id="theme" type="button" aria-label="Toggle color theme">Theme</button>
-      <nav aria-label="Primary" class="flex flex-wrap gap-x-5 gap-y-3">
+      <nav aria-label="Primary" class="desktop-nav flex flex-wrap gap-x-5 gap-y-3">
         <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
         {sections.map(([slug, label]) => <a href={`/${slug}/`} aria-current={Astro.url.pathname === `/${slug}/` ? 'page' : undefined}>{label}</a>)}
       </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation" class="grid gap-1">
+          <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+          {sections.map(([slug, label]) => <a href={`/${slug}/`} aria-current={Astro.url.pathname === `/${slug}/` ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </details>
     </header>
     <main id="content"><slot /></main>
     <footer class="shell flex flex-wrap gap-6">

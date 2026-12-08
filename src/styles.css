@@ -9,6 +9,16 @@ body { background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, s
 .shell { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
 header, footer { padding-block: 1.4rem; }
 header nav { width: 100%; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9rem; }
+.mobile-nav { display: none; }
+@media (max-width: 47.99rem) {
+  .shell { width: calc(100% - 2rem); }
+  header .desktop-nav { display: none; }
+  .mobile-nav { display: block; width: 100%; border-top: 1px solid var(--line); }
+  .mobile-nav summary { padding-block: .65rem; min-height: 44px; cursor: pointer; }
+  .mobile-nav nav { padding-top: .35rem; }
+  .mobile-nav a { display: flex; align-items: center; min-height: 44px; }
+  #theme { min-height: 44px; }
+}
 a:hover, [aria-current="page"] { text-decoration: underline; text-underline-offset: .27em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .brand { font-weight: 700; }
