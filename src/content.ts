@@ -9,7 +9,7 @@ export const responsibilities = [
   ['Lead engineering execution', 'Align teams on ownership, delivery milestones, and measurable outcomes. Surface trade-offs early and follow through from launch to operations.'],
 ] as const;
 export const sections = [
-  ['technology-strategy', 'Technology Strategy', 'Translate business goals into engineering decisions. Define the outcome, make trade-offs explicit, and sequence investments so each step delivers value.'],
+  ['technology-strategy', 'Technology Strategy', 'Partner with Sales in customer discovery and solution discussions. Bring Data Engineering expertise to clarify business needs, shape practical architectures, and explain trade-offs before delivery begins.'],
   ['architecture', 'Architecture', 'Design enterprise data platforms around clear ownership, explicit data contracts, and failure modes teams can test.'],
   ['engineering', 'Engineering', 'Build and operate software with repeatable delivery, observable pipelines, and infrastructure that teams can evolve safely.'],
   ['data-ai', 'Data & AI', 'Make data reliable and usable through well-defined contracts, lineage, and quality checks. Evaluate AI-assisted workflows against measurable outcomes.'],
