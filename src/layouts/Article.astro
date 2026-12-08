@@ -13,7 +13,7 @@ const { title, description } = Astro.props.frontmatter;
     </article>
   </div>
   <script>
-    const diagrams = document.querySelectorAll<HTMLElement>('pre:has(code.language-mermaid)');
+    const diagrams = document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"], pre:has(code.language-mermaid)');
     if (diagrams.length) {
       const { default: mermaid } = await import('mermaid');
       mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
@@ -21,6 +21,7 @@ const { title, description } = Astro.props.frontmatter;
         try {
           const { svg } = await mermaid.render(`diagram-${index}`, diagram.textContent ?? '');
           const figure = document.createElement('figure');
+          figure.tabIndex = 0;
           figure.setAttribute('aria-label', 'Policy evaluation and enforcement flow');
           figure.innerHTML = svg;
           diagram.replaceWith(figure);
