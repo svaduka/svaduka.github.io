@@ -17,13 +17,18 @@ header nav { width: 100%; border-top: 1px solid var(--line); padding-top: 1rem; 
   .mobile-nav summary { padding-block: .65rem; min-height: 44px; cursor: pointer; }
   .mobile-nav nav { padding-top: .35rem; }
   .mobile-nav a { display: flex; align-items: center; min-height: 44px; }
-  #theme { min-height: 44px; }
 }
 a:hover, [aria-current="page"] { text-decoration: underline; text-underline-offset: .27em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .brand { font-weight: 700; }
 .brand strong { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-right: .6rem; border-radius: .55rem; background: #11314b; color: #9af4e5; }
-#theme { border: 1px solid var(--line); padding: .3rem .8rem; border-radius: .5rem; cursor: pointer; }
+#theme { display: inline-grid; place-items: center; min-height: 44px; border-radius: 999px; cursor: pointer; }
+.theme-track { display: flex; align-items: center; width: 54px; height: 28px; padding: 0 8px; border: 2px solid currentColor; border-radius: 999px; }
+.theme-thumb { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #52efcf, #589aff 55%, #825aff); transition: transform 150ms ease; }
+#theme[aria-checked="true"] .theme-thumb { transform: translateX(22px); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-thumb { transition: none; }
+}
 .hero { background: #101f34; color: #fff; padding-block: clamp(3.5rem, 9vw, 8rem); }
 .hero p { color: #bde9e2; }
 h1, h2 { font-weight: 725; line-height: 1.1; letter-spacing: -.04em; }
