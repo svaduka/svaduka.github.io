@@ -2,7 +2,7 @@
 
 ## Portfolio
 
-- Canonical domain: `svaduka.com`. The `www` hostname redirects to the apex through GitHub Pages after DNS and certificates are ready.
+- Canonical domain: `svaduka.com`, with `www.svaduka.com` also attached to the Cloudflare Pages project.
 - Name: **Sainagaraju Vaduka**. Brand initials: **SV**. Career goal: **Become a Fractional CTO**. Professional identity: Technology Strategy · Architecture · Engineering.
 - Tagline: **Bridging Business Vision and Engineering Execution.**
 - Lead strength: Partnering with Sales as a Data Engineering technical expert in customer discovery and solution discussions.
@@ -13,9 +13,9 @@
 
 Astro builds the TypeScript, Tailwind CSS and MDX sources into a static site. Mermaid renders diagrams on publication pages. The site supports system color preferences and a manual theme toggle.
 
-The hosting review confirmed that Sawfe uses Cloudflare nameservers and proxies its web traffic through Cloudflare. The portfolio uses the same custom-domain HTTPS pattern on its own hosting stack, with GitHub Pages serving the site and GoDaddy providing authoritative DNS.
+The portfolio uses a separate Cloudflare DNS zone and Cloudflare Pages project. GoDaddy remains the registrar.
 
-In the [portfolio repository](https://github.com/svaduka/svaduka.github.io), GitHub Pages uses **GitHub Actions** as its source and `svaduka.com` as its custom domain. The [deployment workflow](.github/workflows/pages.yml) installs locked dependencies on Node.js 22, builds the site and publishes `dist/` on pushes to `main`. It also supports manual runs.
+Cloudflare Pages project `svaduka-github-io` builds the [portfolio repository](https://github.com/svaduka/svaduka.github.io) on pushes to `main`. It runs `npm run build` from the repository root and publishes `dist/`. The [Pages preview](https://svaduka-github-io.pages.dev/) can be checked independently of custom-domain DNS. The GitHub Pages workflow remains available during cutover.
 
 ## Local development
 
@@ -28,29 +28,25 @@ npm exec astro preview
 
 Use a current Node.js 22 release. Update navigation and profile links in `src/content.ts`. Add MDX publications under `src/pages/publications/` using `src/layouts/Article.astro`.
 
-## GoDaddy DNS
+## Cloudflare DNS
 
 | Type | Name | Value |
 | --- | --- | --- |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `svaduka.github.io.` |
+| CNAME (proxied) | `@` | `svaduka-github-io.pages.dev` |
+| CNAME (proxied) | `www` | `svaduka-github-io.pages.dev` |
 
-The authoritative nameservers are `ns11.domaincontrol.com` and `ns12.domaincontrol.com`. These web records replace GoDaddy parking. See [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+The authoritative nameservers are `laylah.ns.cloudflare.com` and `yadiel.ns.cloudflare.com`. See [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
 ## Deployment and HTTPS checks
 
-1. Confirm the latest **Deploy portfolio** run succeeds under [GitHub Actions](https://github.com/svaduka/svaduka.github.io/actions/workflows/pages.yml).
-2. Confirm both GoDaddy nameservers return the four apex addresses and the `www` CNAME.
-3. Check [Pages settings](https://github.com/svaduka/svaduka.github.io/settings/pages) for DNS and certificate readiness. Enable **Enforce HTTPS** once available.
-4. Confirm the apex and article return HTTP 200 over HTTPS, HTTPS on `www` redirects to the canonical apex, and HTTP redirects to HTTPS. Do not disable certificate verification.
+1. Confirm the production deployment succeeds in the Cloudflare Pages project.
+2. Confirm the Cloudflare nameservers are delegated and both custom domains show Active.
+3. Confirm **Always Use HTTPS** is enabled for the Cloudflare zone.
+4. Verify the homepage, portrait, publication, and HTTP-to-HTTPS redirect using normal certificate validation.
 
 ```sh
-dig @ns11.domaincontrol.com +short svaduka.com A
-dig @ns12.domaincontrol.com +short svaduka.com A
-dig +short www.svaduka.com CNAME
+dig +short svaduka.com NS
+dig @laylah.ns.cloudflare.com +short svaduka.com A
 curl -fsSI https://svaduka.com/
 curl -fsSIL https://www.svaduka.com/
 curl -fsSIL http://svaduka.com/
