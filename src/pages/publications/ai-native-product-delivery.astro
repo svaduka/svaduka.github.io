@@ -1,0 +1,159 @@
+---
+import Site from '../../layouts/Site.astro';
+import { name } from '../../content';
+const title = 'AI-Native Product Delivery & Engineering';
+const description = 'An enterprise reference architecture for governed agentic product delivery, from business discovery to production operations.';
+const capabilities = [
+  ['Requirements intelligence','Extract evidence-backed requirements, business rules, unknowns and acceptance criteria from approved stakeholder materials.'],
+  ['Architecture & product planning','Translate approved requirements into design decisions, data contracts, a prioritized backlog and delivery milestones.'],
+  ['Data & application engineering','Generate and review reusable Spark, SQL, API, frontend and streaming components against approved standards.'],
+  ['Infrastructure & release engineering','Use infrastructure as code, isolated environments, automated checks and signed release approvals.'],
+  ['Quality & security','Derive deterministic tests from acceptance criteria, check policy compliance and surface issues before promotion.'],
+  ['Intelligent production operations','Correlate logs and metrics, investigate incidents and propose bounded recovery actions for human approval.'],
+];
+const layers = [
+  ['Business interaction','Product owners • SMEs • Meetings • Approved documents'],
+  ['Context & knowledge','Requirements • Policies • Data contracts • Architecture decisions • Skills'],
+  ['Workflow orchestration','Routing • State • Checkpoints • Budgets • Approval gates'],
+  ['Specialized agents','Requirements • Product • Architecture • Data • Application • DevOps • QA • Security • Operations'],
+  ['Tools & execution','Approved model endpoints • MCP/API integrations • Git • CI/CD • Cloud platforms'],
+];
+const approvals = [
+  ['Requirements','Product owner / business analyst','Evidence-linked requirements and acceptance criteria'],
+  ['Architecture','Enterprise / data architect','Design, ADRs, data contracts and risk assessment'],
+  ['Implementation','Technical lead','Reviewed code and deterministic checks'],
+  ['Security','Information security reviewer','Threat model, permissions and policy results'],
+  ['Testing','QA lead','Acceptance tests and traceability'],
+  ['Release','Authorized release manager','Deployment plan, approvals and rollback evidence'],
+  ['Operations','Incident owner','Remediation proposal, impact and recovery validation'],
+];
+const requirements = [
+  ['BR-01–06','Discovery and planning','Evidence-backed requirements, traceability, reusable delivery frameworks, backlog and architecture decisions.'],
+  ['BR-07–10','Engineering execution','Application, data and infrastructure generation with tests and human-reviewed changes.'],
+  ['BR-11–16','Governed AI and operations','Approval gates, cybersecurity, versioned knowledge, metrics, model flexibility and incident assistance.'],
+  ['BR-17–18','Enterprise adoption','Knowledge transfer, change management, ownership and operating-model adoption.'],
+  ['TR-01–06','Agent platform','Sequential/parallel/conditional orchestration, role-specific permissions, persisted state, provider abstraction, approved tool registration and typed contracts.'],
+  ['TR-07–12','Context and approvals','Access-controlled retrieval, versioned prompts, structured outputs, execution isolation, authorization gates and revision feedback.'],
+  ['TR-13–18','Reliability and control','Bounded retries, audit, budgets, evaluation, prompt-injection defenses and segregated environments.'],
+];
+const metrics = [
+  ['Delivery lead time','Approved requirement to accepted feature'],
+  ['Quality & risk','Defect escape rate, test coverage and policy violations'],
+  ['Review efficiency','First-pass acceptance and human intervention rate'],
+  ['Cost efficiency','Cost per accepted feature; model and infrastructure spend'],
+  ['Knowledge reuse','Reuse of approved skills, patterns and templates'],
+  ['Operations','Mean time to recovery, recovery verification and reliability'],
+];
+const phases = [
+  ['MVP 1','Requirements intelligence and human approval'],
+  ['MVP 2','Backlog, architecture and ADR generation'],
+  ['MVP 3','Data engineering vertical slice with synthetic data'],
+  ['MVP 4','Application, infrastructure and DevOps agents'],
+  ['MVP 5','Security, evaluations and enterprise governance'],
+  ['MVP 6','Intelligent operations and incident recovery'],
+];
+---
+<Site {title} {description}>
+  <section class="framework-hero">
+    <div class="shell">
+      <a class="back-link" href="/publications/">← Publications</a>
+      <p class="eyebrow">Reference architecture · Research & capability development</p>
+      <h1>{title}</h1>
+      <p class="intro">Transform business requirements into governed, scalable technology solutions with reusable agents, enterprise context and human accountability.</p>
+      <p class="byline">{name} · Technology Strategy, Architecture & Engineering</p>
+      <div class="hero-links"><a href="#architecture">Explore the architecture →</a><a href="#roadmap">Development roadmap →</a></div>
+    </div>
+  </section>
+  <div class="shell framework">
+    <aside class="contents" aria-label="On this page">
+      <a href="#strategy">Strategy</a><a href="#capabilities">Capabilities</a><a href="#architecture">Architecture</a><a href="#requirements">Requirements</a><a href="#governance">Governance</a><a href="#demonstration">Demonstration</a><a href="#measurement">Measurement</a><a href="#roadmap">Roadmap</a>
+    </aside>
+    <article>
+      <div class="notice">This is a proposed reference architecture and ongoing learning initiative. It uses generic examples and does not represent a completed product or confidential client implementation.</div>
+      <section id="strategy">
+        <h2>Technology strategy: from coding assistants to a delivery system</h2>
+        <p>Enterprise delivery rarely fails because code generation alone is too slow. Requirements become fragmented, decisions are disconnected from work items, tests miss business intent, and knowledge disappears across handoffs. The objective is to bring continuity, traceability and disciplined execution to the entire product development lifecycle (PDLC).</p>
+        <p>My starting point is enterprise data and cloud architecture, engineering delivery, governance and infrastructure automation. I am extending these strengths into AI-native engineering, context management and CTO-level decision-making.</p>
+        <div class="two"><div class="card"><h3>Business outcome</h3><p>Faster, more consistent delivery; clear decision ownership; measurable quality and risk.</p></div><div class="card"><h3>Engineering principle</h3><p>Agents execute bounded tasks. Humans authorize consequential decisions, and every accepted artifact retains source evidence.</p></div></div>
+      </section>
+      <section id="capabilities">
+        <h2>Six capability areas</h2>
+        <div class="two">{capabilities.map(([label, detail])=><div class="card"><h3>{label}</h3><p>{detail}</p></div>)}</div>
+      </section>
+      <section id="architecture">
+        <h2>Enterprise agentic delivery architecture</h2>
+        <p>Separate the workflow control plane from models and tools. Maintain contracts between agents so an approved requirement can be traced through the design, implementation, test and release.</p>
+        <div class="architecture" aria-label="Five layers of the reference architecture">
+          {layers.map(([label, detail], i)=><div class="layer"><div class="step">{i+1}</div><div><h3>{label}</h3><p>{detail}</p></div></div>)}
+          <div class="governance"><strong>Cross-cutting governance</strong><p>Identity · Least privilege · Audit · Observability · Cybersecurity · Cost · Compliance</p></div>
+        </div>
+        <h3>Enterprise context engineering</h3>
+        <p>Store domain glossaries, requirements, architecture standards, ADRs, approved skills, templates, tool contracts, permissions and evaluation suites in a version-controlled repository. Retrieve only authorized context. Each execution records the exact context and policy versions used.</p>
+        <h3>Technology options</h3>
+        <p>Python workflow orchestration (including LangGraph or an equivalent), approved cloud or local model endpoints, MCP and REST APIs, GitHub or Azure DevOps, Terraform, Databricks, AWS and Azure. These are proposed choices; the design remains provider-agnostic.</p>
+      </section>
+      <section id="requirements">
+        <h2>Business and technical requirements</h2>
+        <div class="requirements">{requirements.map(([id,label,detail])=><div><span>{id}</span><h3>{label}</h3><p>{detail}</p></div>)}</div>
+        <h3>Non-functional baseline</h3>
+        <p>Define availability, recovery objectives and workload capacity for each deployment. Enforce encryption, least privilege, isolated execution, idempotency, checkpoints, privacy boundaries, evaluation and per-workflow budgets. Proposed availability and recovery targets must be agreed against business needs, not asserted as proven service levels.</p>
+        <h3>Success criteria</h3>
+        <ul><li>Every requirement retains source evidence and is linked to an accepted test.</li><li>Generated code passes deterministic checks and follows approved engineering standards.</li><li>Missing context or failed validation stops promotion; agents cannot independently approve a production release.</li><li>Artifacts remain reusable, versioned and owned by the enterprise.</li></ul>
+      </section>
+      <section id="governance">
+        <h2>Human-in-the-loop operating model</h2>
+        <p>Each gate records artifact version, responsible agent, reviewer, decision, feedback, supporting evidence and timestamp. Rejected artifacts return for bounded revision; only an authorized reviewer may approve promotion.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Approval gates"><table><thead><tr><th>Stage</th><th>Accountable reviewer</th><th>Evidence</th></tr></thead><tbody>{approvals.map(([stage,owner,evidence])=><tr><th scope="row">{stage}</th><td>{owner}</td><td>{evidence}</td></tr>)}</tbody></table></div>
+        <p>Use RACI to define ownership, RAID logs to expose risks and dependencies, and change control to handle requirement or decision revisions. Separate development, test and production identities and execution permissions.</p>
+      </section>
+      <section id="demonstration">
+        <h2>Proposed engineering lab: industrial asset intelligence</h2>
+        <p>Use a fictional asset-monitoring scenario, not customer data. A stakeholder requests anomaly detection, asset movement visibility and utilization metrics. The demonstration shows how the same business intent is preserved across the delivery chain.</p>
+        <ol class="steps"><li><strong>Discover:</strong> synthetic transcript → requirements, clarifications and approval.</li><li><strong>Design:</strong> data architecture, ADRs, backlog and acceptance criteria.</li><li><strong>Engineer:</strong> Kafka or API ingestion → Bronze events → Silver validation → Gold KPIs → anomaly model → serving API and dashboard.</li><li><strong>Validate:</strong> reconcile data, test acceptance criteria, review infrastructure and security.</li><li><strong>Release & operate:</strong> controlled deployment, observability, incident diagnosis and reviewer-approved remediation.</li></ol>
+        <div class="notice">The lab is planned. Its objective is to demonstrate the delivery methodology, not simply produce an IoT dashboard.</div>
+      </section>
+      <section id="measurement">
+        <h2>Measuring engineering and business outcomes</h2>
+        <p>Compare the same delivery activities before and after AI adoption. Measure accepted outputs, not raw AI-generated code or task counts. Track quality, cost, security and operational impact alongside speed.</p>
+        <div class="two">{metrics.map(([label,detail])=><div class="card"><h3>{label}</h3><p>{detail}</p></div>)}</div>
+        <h3>Illustrative capacity model</h3>
+        <p>For 20 engineers at 160 hours per month and an assumed engineering cost of $100/hour, a 20% improvement releases 640 hours per month. At a $10,000 monthly AI program cost, the illustrative net capacity value is $54,000 per month. Released capacity is not automatically cash savings; actual impact requires measured baselines and controlled validation.</p>
+      </section>
+      <section id="roadmap">
+        <h2>Capability-development roadmap</h2>
+        <p>Begin with AI-native data engineering because it builds on established technical strengths. Expand toward end-to-end delivery only after validating the initial vertical slice.</p>
+        <div class="roadmap">{phases.map(([phase,detail])=><div class="card"><span>{phase} · Planned</span><h3>{detail}</h3></div>)}</div>
+        <p><a class="back-link" href="/data-ai/">Explore Data & AI →</a></p>
+      </section>
+    </article>
+  </div>
+</Site>
+<style>
+.framework-hero{padding:clamp(2.5rem,6vw,5rem) 0;background:#101f34;color:#fff}
+.framework-hero h1{max-width:21ch;font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.045em}
+.back-link{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.framework-hero .back-link,.eyebrow{color:#9af4e5}.eyebrow{margin-top:1.8rem;font-size:.86rem;font-weight:650}
+.intro{font-size:clamp(1.08rem,2vw,1.3rem);max-width:48rem;color:#dbe9f2}
+.byline{color:#bde9e2;margin-top:1rem;font-size:.9rem}
+.hero-links{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.8rem}.hero-links a{color:#9af4e5;text-decoration:underline;text-underline-offset:4px}
+.framework{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:3rem;padding-block:2.5rem}
+.contents{align-self:start;position:sticky;top:1.5rem;display:grid;gap:.65rem;font-size:.92rem;border-left:2px solid var(--line);padding-left:1rem}
+.contents a:hover{color:var(--accent)}.framework article{max-width:none;min-width:0}.framework section{margin:0 0 3rem;scroll-margin-top:1rem}
+.framework h2{font-size:clamp(1.55rem,3vw,2.05rem);margin:0 0 .9rem}
+.framework h3{font-weight:700;font-size:1.12rem;margin:1rem 0 .35rem;line-height:1.35}
+.framework p{margin:0 0 .9rem}.framework ul,.framework ol{padding-left:1.45rem;margin:0 0 1rem}.framework ul{list-style:disc}.framework ol{list-style:decimal}.framework li{margin:.45rem 0}
+.notice{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:1rem 1.2rem;border-radius:.5rem;margin-bottom:2rem;font-size:.95rem}
+.two,.roadmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem}
+.framework .card{padding:1.15rem}.framework .card h3{margin:0 0 .5rem;color:var(--accent)}.framework .card p{margin:0}
+.architecture{display:flex;flex-direction:column;gap:1.25rem;margin:1.5rem 0}
+.layer{position:relative;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.9rem;border:1px solid var(--line);border-radius:.65rem;padding:1.05rem;background:var(--panel)}
+.layer:not(:nth-last-child(2))::after{content:"↓";position:absolute;bottom:-1.4rem;left:50%;color:var(--accent);font-size:1.15rem}
+.layer h3,.layer p{margin:0}.layer p{font-size:.9rem}
+.step{display:grid;place-items:center;height:2.4rem;background:#11314b;color:#9af4e5;border-radius:.4rem;font-weight:700}
+.governance{padding:1rem;border-radius:.65rem;background:#11314b;color:#e9fbf7}.governance p{margin:0;color:#bde9e2;font-size:.9rem}
+.requirements{display:grid;gap:.75rem;margin-bottom:1.3rem}.requirements>div{border-bottom:1px solid var(--line);padding:.6rem 0}.requirements span,.roadmap span{color:var(--accent);font-size:.82rem;font-weight:650}.requirements h3{margin:.15rem 0}.requirements p{margin:.25rem 0}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:.5rem;margin:1.25rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:35rem;font-size:.86rem;text-align:left}td,th{padding:.7rem;border-bottom:1px solid var(--line);vertical-align:top}thead{background:var(--panel)}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}tbody th{font-weight:600}
+.roadmap .card h3{margin:.35rem 0;color:var(--ink)}
+@media(max-width:48rem){.framework{grid-template-columns:1fr;gap:1rem;padding-block:1.5rem}.contents{position:static;display:flex;flex-wrap:wrap;gap:.55rem 1rem;border-left:none;border-bottom:1px solid var(--line);padding:0 0 1rem}.two,.roadmap{grid-template-columns:1fr}.hero-links{gap:.8rem 1.4rem}}
+</style>

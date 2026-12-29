@@ -16,5 +16,11 @@ const { title, description, slug } = Astro.props;
         <p>A reference architecture for evaluating row and column policies using governed metadata.</p>
       </a>
     )}
+    {['publications', 'technology-strategy', 'architecture', 'engineering', 'data-ai', 'leadership', 'learning-research'].includes(slug) && (
+      <a class="card mt-8 max-w-prose" href="/publications/ai-native-product-delivery/">
+        <h2 class="accent">AI-Native Product Delivery &amp; Engineering</h2>
+        <p>Reference architecture and capability-development roadmap for governed agentic delivery from requirements to operations.</p>
+      </a>
+    )}
   </section>
 </Site>
