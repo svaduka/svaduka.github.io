@@ -8,6 +8,7 @@ Use the `SV` prefix for portfolio work. Assign the next unused number across epi
 | [SV-2](stories/SV-2.md) | Story | Protect main and adopt tracked pull requests | In progress |
 | [SV-3](stories/SV-3.md) | Story | Deliver and validate the mobile portfolio experience | In review |
 | [SV-4](stories/SV-4.md) | Story | Verify HTTPS after the Cloudflare cutover | Done |
+| [SV-5](stories/SV-5.md) | Story | Publish AI-native product delivery reference architecture | In progress |
 
 ## Publish a story
 
